@@ -1,0 +1,84 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:MatyeApp.Converters"
+        xmlns:data="clr-namespace:MatyeApp.Data"
+        x:Class="MatyeApp.View.AddEditWindow"
+        Title="Управление изделием" Width="800" Height="600" 
+        WindowStartupLocation="CenterOwner" CanResize="False"
+        Background="#F4F4F4">
+    
+    <Window.Resources>
+        <conv:BitmapAssetValueConverter x:Key="ImgConv"/>
+    </Window.Resources>
+
+    <Grid ColumnDefinitions="*, 350" Margin="30">
+        <StackPanel Grid.Column="0" Spacing="15">
+            <TextBlock Text="ДАННЫЕ ИЗДЕЛИЯ" FontSize="20" FontWeight="Bold" Foreground="#333"/>
+            
+            <StackPanel Spacing="5">
+                <TextBlock Text="Название изделия:"/>
+                <TextBox x:Name="TbName" Height="35"/>
+            </StackPanel>
+            
+            <StackPanel Spacing="5">
+                <TextBlock Text="Стоимость (руб.):"/>
+                <NumericUpDown x:Name="NumPrice" Height="35" FormatString="0.00" Minimum="0"/>
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+                <TextBlock Text="Мастер:"/>
+                <ComboBox x:Name="CbMaster" HorizontalAlignment="Stretch" Height="35">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="data:Master">
+                            <TextBlock Text="{Binding User.Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="5">
+                    <TextBlock Text="Коллекция:"/>
+                    <ComboBox x:Name="CbCollection" HorizontalAlignment="Stretch" Height="35"/>
+                </StackPanel>
+
+            <StackPanel Spacing="10">
+                <TextBlock Text="Категория изделия:" FontWeight="SemiBold"/>
+                <StackPanel Orientation="Horizontal" Spacing="30">
+                    <RadioButton x:Name="RbTypeCustom" Content="Кастом" IsChecked="True"/>
+                    <RadioButton x:Name="RbTypeCosplay" Content="Косплей"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+                <TextBlock Text="Имя файла изображения:"/>
+                <TextBox x:Name="TbImg" Watermark="Напр: Pr1.jpg" Height="35"/>
+            </StackPanel>
+            
+            <Grid ColumnDefinitions="*, *" Margin="0,20,0,0">
+                <Button Grid.Column="0" Content="СОХРАНИТЬ" Click="Save_Click" 
+                        Background="#90EE90" Height="45" Margin="0,0,5,0"
+                        HorizontalAlignment="Stretch" 
+                        HorizontalContentAlignment="Center" 
+                        VerticalContentAlignment="Center" 
+                        FontWeight="Bold"/>
+                
+                <Button Grid.Column="1" Content="ОТМЕНА" Click="Cancel_Click" 
+                        Background="#D3D3D3" Height="45" Margin="5,0,0,0"
+                        HorizontalAlignment="Stretch" 
+                        HorizontalContentAlignment="Center" 
+                        VerticalContentAlignment="Center"/>
+            </Grid>
+        </StackPanel>
+
+        <Border Grid.Column="1" Margin="30,0,0,0" Background="White" CornerRadius="10" 
+                BorderBrush="#CCC" BorderThickness="1" Padding="15">
+            <StackPanel Spacing="15">
+                <Border Height="280" BorderBrush="#EEE" BorderThickness="2" CornerRadius="5" ClipToBounds="True">
+                    <Image Source="{Binding Text, ElementName=TbImg, Converter={StaticResource ImgConv}}" 
+                           Stretch="UniformToFill"/>
+                </Border>
+                <TextBlock Text="Фото обновится при вводе имени" FontSize="11" 
+                           Foreground="#AAA" HorizontalAlignment="Center" TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

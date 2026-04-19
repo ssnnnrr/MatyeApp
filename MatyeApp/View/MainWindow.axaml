@@ -1,0 +1,23 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MatyeApp.View.MainWindow"
+        Title="МАТЬЕ" Width="1100" Height="750"
+        CanResize="False" WindowStartupLocation="CenterScreen"
+        SystemDecorations="None">
+
+    <Grid RowDefinitions="45, *">
+        <Border Background="#f3f3f3" BorderBrush="Black" BorderThickness="0,0,0,1" PointerPressed="Header_PointerPressed">
+            <DockPanel Margin="10,0">
+                <TextBlock Text="МАТЬЕ" VerticalAlignment="Center" FontWeight="Bold" FontSize="16"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5">
+                    <Button Content="Свернуть" Click="BtnMinimize_Click" Width="100" Background="LightGray"/>
+                    <Button Content="Закрыть" Click="BtnClose_Click" Width="100" Background="#ff9999"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <ContentControl Name="MainFrame" />
+        </Grid>
+    </Grid>
+</Window>
